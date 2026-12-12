@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Shachimaru: your castle seal book and a map of Japan's castles, for iPhone</title>
+  <meta name="description" content="Your castle seals and the 100 Fine Castles stamps, and Japan’s castles on one map, kept by a golden shachihoko. Every castle seal and 100 Fine Castles stamp photographed and kept, about 2,500 castles on an offline map, and the famous castle lists as checklists.">
+  <meta name="theme-color" content="#F4F2EC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14171C" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://shachimaru.pikoulas.com/">
+  <meta property="og:title" content="Shachimaru">
+  <meta property="og:description" content="Your castle seals and the 100 Fine Castles stamps, and Japan’s castles on one map, kept by a golden shachihoko.">
+  <meta property="og:image" content="https://shachimaru.pikoulas.com/media/icon.jpg">
+  <link rel="icon" href="/media/favicon.png">
+  <link rel="apple-touch-icon" href="/media/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="/" translate="no" aria-current="page"><img src="/media/favicon.png" alt="" width="32" height="32">Shachimaru</a>
+    <nav aria-label="Help and policies"><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="pitch">
+        <p class="ja" lang="ja">しゃちまる：御城印帳と100名城スタンプ</p>
+        <h1>Your castle seals and the 100 Fine Castles stamps, and Japan’s castles on one map, kept by a golden shachihoko.</h1>
+        <p class="lede">Shachimaru keeps your castle seals (gojōin) and your 100 Fine Castles stamps: each one photographed and cropped, with the day, the castle, the admission and a note, and about 2,500 castles and castle sites on the map, even offline.</p>
+        <div class="get">
+          <p class="store soon">Coming soon to the App Store</p>
+          <p class="note">For iPhone, in Japanese and English. The book and the map are free, for good.</p>
+        </div>
+      </div>
+
+      <figure class="desk">
+        <div class="page" role="img" aria-label="A castle seal: a castle's name, 登城記念 brushed down the middle, the year in the Japanese era, and a vermilion seal with a castle's roofs pressed over it">
+          <span class="col right" lang="ja">鯱ヶ丘城</span>
+          <span class="col mid" lang="ja">登城記念</span>
+          <span class="col left" lang="ja">令和八年</span>
+          <svg class="seal" viewBox="0 0 100 100" aria-hidden="true">
+            <circle class="ground" cx="50" cy="50" r="44"/>
+            <circle class="rim" cx="50" cy="50" r="36"/>
+            <path d="M28 46 L50 28 L72 46 M34 46 V54 H66 V46 M24 64 L50 50 L76 64 M32 64 V74 H68 V64 M45 74 V66 H55 V74"/>
+          </svg>
+        </div>
+        <img class="mascot" src="/media/mascot-leap.webp" alt="Shachimaru, a small golden shachihoko with a seal book on his back, leaping" width="480" height="480">
+        <figcaption>A made-up castle seal: no real castle's design.</figcaption>
+      </figure>
+    </section>
+    <script>
+      // The seal is pressed once the page is on screen: on a phone it starts below the fold.
+      (() => {
+        const hero = document.querySelector('.hero');
+        hero.classList.add('waiting');
+        new IntersectionObserver((seen, watch) => {
+          if (!seen[0].isIntersecting) return;
+          watch.disconnect();
+          hero.classList.remove('waiting');
+        }, { threshold: 0.5 }).observe(hero.querySelector('.page'));
+      })();
+    </script>
+
+    <section class="trip" aria-labelledby="trip">
+      <h2 id="trip">The book, the map and the lists</h2>
+      <ol class="screens">
+        <li>
+          <img src="/media/shot-01.webp" alt="Your book: two seal books on the shelf, Shachimaru's count, and the castle seals as pages" width="600" height="1304" loading="lazy">
+          <h3>Every castle seal, kept</h3>
+          <p>Scan a seal or pick a photo and it's cropped to the page, with the day, the castle, the admission and a note.</p>
+        </li>
+        <li>
+          <img src="/media/shot-02.webp" alt="The map around Tokyo with its castles, cherry petals drifting, and Shachimaru's word on the season" width="600" height="1304" loading="lazy">
+          <h3>Japan's castles</h3>
+          <p>About 2,500 castles and castle sites on one map, offline, found by name or town in Japanese or English.</p>
+        </li>
+        <li>
+          <img src="/media/shot-03.webp" alt="Japan's 100 Fine Castles: the castles on the map, 18 of 100 visited, and the nearest one not yet visited" width="600" height="1304" loading="lazy">
+          <h3>The 100 Fine Castles</h3>
+          <p>The 100, the Continued 100 and six famous lists, with where each rally stamp is kept, ticked off as you go.</p>
+        </li>
+        <li>
+          <img src="/media/shot-04.webp" alt="Journey: Japan's prefectures in gold where you've visited, your rank, and the counts of castles, seals and stamps" width="600" height="1304" loading="lazy">
+          <h3>Japan, turning gold</h3>
+          <p>The 47 prefectures in gold as you go, ranks from foot soldier up, and the badges Shachimaru hands you.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="price" aria-labelledby="price">
+      <h2 id="price">Free, and Pro</h2>
+      <div class="offers">
+        <div class="offer">
+          <h3>Free, always</h3>
+          <p>Your book and the map are never behind a paywall.</p>
+          <ul>
+            <li>Every visit, seal and rally stamp, in as many books as you keep</li>
+            <li>The map of about 2,500 castles and castle sites, offline</li>
+            <li>Nearby, your list, a day's round and a word when you're close</li>
+            <li>Up to 30 photos of seals and castles</li>
+            <li>A backup of the whole book, CSV, and your own iCloud for your other iPhones</li>
+          </ul>
+        </div>
+        <div class="offer pro">
+          <h3>Shachimaru Pro</h3>
+          <p><span class="amount">$19.99</span> once (¥3,000 in Japan). No subscription. The App Store shows the price in your currency before you buy.</p>
+          <ul>
+            <li><b>The castle lists as checklists,</b> every castle on the map and the nearest one left.</li>
+            <li><b>The prefecture map,</b> turning gold.</li>
+            <li><b>Every photo you like,</b> past the free 30.</li>
+            <li><b>Widgets:</b> your latest seal and your conquest.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="notes">
+      <div>
+        <h2>Yours alone</h2>
+        <p>No account and no server of ours: your book and its photos are on your iPhone, and in your own iCloud only if you turn it on. Only the part of the map you're looking at goes to Apple Maps, to draw it, and a visit's castle and day to Apple Weather, for that day's weather. <a href="/privacy/">The privacy policy</a> says what is kept and where.</p>
+      </div>
+      <div>
+        <h2>The map's castles</h2>
+        <p>The castles come from Wikidata and OpenStreetMap, © OpenStreetMap contributors. Anyone can correct a castle there. The castles as the app ships them are <a href="/data/">free to download under the Open Database License</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <nav aria-label="More"><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/data/">Castle data</a><a href="mailto:spyridwn.pd@gmail.com">spyridwn.pd@gmail.com</a></nav>
+    <p>Shachimaru is made by <a href="https://pikoulas.com/">Spyridon Pikoulas</a>. This site sets no cookies and counts no visits. Shachimaru is our own shachihoko, not any castle's; his pictures were made with AI image generation.</p>
+    <p>Japan's 100 Fine Castles (日本100名城) and the Continued 100 (続日本100名城) are the Japan Castle Foundation's; Shachimaru is not theirs. Castles: Wikidata and © OpenStreetMap contributors. The castle lists and where their stamps are kept: Wikipedia, under CC BY-SA 4.0. Apple, iPhone, Apple Maps, Apple Weather and App Store are trademarks of Apple Inc.</p>
+  </footer>
+</body>
+</html>

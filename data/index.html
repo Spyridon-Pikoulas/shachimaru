@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Shachimaru's castle data</title>
+  <meta name="theme-color" content="#F4F2EC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14171C" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://shachimaru.pikoulas.com/data/">
+  <link rel="icon" href="/media/favicon.png">
+  <link rel="apple-touch-icon" href="/media/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="doc">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="/" translate="no"><img src="/media/favicon.png" alt="" width="32" height="32">Shachimaru</a>
+    <nav aria-label="Help and policies"><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+  </header>
+
+  <main id="main" class="prose">
+<h1>Shachimaru's castle data</h1>
+<p>The castles on Shachimaru's map come from <a href="https://www.wikidata.org/">Wikidata</a> (CC0) and <a href="https://www.openstreetmap.org/">OpenStreetMap</a>, © OpenStreetMap contributors, made available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License 1.0</a>.</p>
+<p>Shachimaru ships a database made from them: about 2,500 castles, castle ruins, gusuku, jin'ya and forts in Japan. As the licence asks, that database is offered here under the same licence, exactly as the app carries it:</p>
+<p><a class="store" href="/data/places.tsv.gz" download>places.tsv.gz</a></p>
+<p>It is tab-separated UTF-8 with a header line, one castle per line:</p>
+<ul>
+<li><b>id</b>: the Wikidata id, or the OpenStreetMap id (n, w or r and the number) where Wikidata has none</li>
+<li><b>kind</b>: k a castle with a standing keep, s any other castle or castle site</li>
+<li><b>name</b>, its <b>reading</b> in hiragana where a source gives one, and an <b>english</b> name</li>
+<li><b>lat</b> and <b>lon</b>, and the <b>prefecture</b>'s number (1 Hokkaidō to 47 Okinawa)</li>
+<li><b>type</b>: yama (mountain), hirayama (hilltop), hira (flatland), umi (water), gusuku, josaku (frontier fort), kodai (ancient mountain fort) or tate (fortified residence)</li>
+<li><b>keep</b>: genzon (standing since the Edo period or before), wood (rebuilt in wood), outside (rebuilt as it looked), revival (revived) or mock (built anew)</li>
+<li><b>built</b>: the year, and the <b>builder</b> in Japanese and English (<b>builder_en</b>)</li>
+<li><b>heritage</b>: its designations, a letter each: w World Heritage, t National Treasure, s Special Historic Site, i Important Cultural Property, h National Historic Site, p a prefecture's or town's historic site</li>
+<li><b>osm</b>: the OpenStreetMap id, and the <b>website</b></li>
+<li><b>address</b>: the municipality, with the street where OpenStreetMap or Wikidata gives one, and the town's English name (<b>town_en</b>)</li>
+</ul>
+<p>It was made from Wikidata's castles in Japan and the named castles of <a href="https://download.geofabrik.de/asia/japan.html">Geofabrik's extracts</a> of OpenStreetMap, merged where they are the same castle. The prefectures come from <a href="https://www.naturalearthdata.com/">Natural Earth</a>'s boundaries (public domain); the municipalities from OpenStreetMap's.</p>
+<p>A castle that's wrong or missing is best corrected on <a href="https://www.openstreetmap.org/">openstreetmap.org</a> or <a href="https://www.wikidata.org/">Wikidata</a>, where everyone gets the fix; Shachimaru picks it up with its next update.</p>
+  </main>
+
+  <footer class="foot">
+    <nav aria-label="More"><a href="/">Shachimaru</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/data/" aria-current="page">Castle data</a></nav>
+    <p>Shachimaru is made by <a href="https://pikoulas.com/">Spyridon Pikoulas</a>. This site sets no cookies and counts no visits.</p>
+  </footer>
+</body>
+</html>

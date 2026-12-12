@@ -1,0 +1,189 @@
+/* Shachimaru's site: the app's white plaster and sumi ink, kon indigo (a castle's gate curtains) for links and the
+   store button, the shachihoko's gold beside it, serif headings as Shachimaru speaks in the app, and one moment of
+   motion, a castle seal pressed on the page as he leaps. */
+
+:root {
+  --paper: #F4F2EC;
+  --card: #FFFEFA;
+  --line: #DEDAD0;
+  --ink: #1E2126;
+  --mist: #5A616C;
+  --accent: #25476E;        /* kon: white on it and links on paper pass 4.5:1 */
+  --on-accent: #FFFFFF;
+  --ai: #9A6C12;            /* kin, the shachihoko's gold */
+  --washi: #FBFAF5;
+  --font: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", Roboto, sans-serif;
+  --serif: ui-serif, "New York", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+  --gutter: max(clamp(20px, 5vw, 48px), env(safe-area-inset-left), env(safe-area-inset-right));
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #14171C;
+    --card: #1E2229;
+    --line: #323843;
+    --ink: #EEF0F3;
+    --mist: #A9B1BD;
+    --accent: #8EB4E0;
+    --on-accent: #14171C;
+    --ai: #E4BC5E;
+    --washi: #EFEDE6;      /* the page stays paper, as a page does at night */
+  }
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+::selection { color: var(--on-accent); background: var(--accent); }
+
+body { margin: 0; font: 17px/1.6 var(--font); }
+
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.2em; touch-action: manipulation; }
+a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+.skip { position: absolute; left: var(--gutter); top: 8px; z-index: 2; padding: 10px 16px; border-radius: 10px; color: var(--on-accent); background: var(--accent); transform: translateY(-160%); }
+.skip:focus-visible { transform: none; }
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 700; letter-spacing: -0.005em; text-wrap: balance; }
+
+.top, main, .foot { width: calc(100% - 2 * var(--gutter)); max-width: 1120px; margin-inline: auto; }
+
+/* Header and footer */
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: max(16px, env(safe-area-inset-top)); }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--ink); text-decoration: none; font: 700 21px/1 var(--serif); white-space: nowrap; }
+.brand img { border-radius: 8px; }
+nav { display: flex; flex-wrap: wrap; }
+nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--mist); text-decoration: none; border-radius: 10px; }
+nav a[aria-current] { color: var(--ink); }
+.top nav { margin-right: -12px; }
+@media (hover: hover) and (pointer: fine) {
+  nav a:hover { color: var(--ink); }
+  .store:hover { filter: brightness(1.08); }
+}
+
+.foot { margin-top: clamp(88px, 12vw, 144px); padding: 32px 0 max(40px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); color: var(--mist); font-size: 15px; }
+.foot nav { margin-left: -12px; }
+.foot p { margin: 12px 0 0; }
+
+/* The hero: what it says on the left; a castle seal's page with Shachimaru leaping beside it on the right */
+
+.hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 4vw, 64px); padding-top: clamp(40px, 7vw, 88px); }
+.ja { margin: 0 0 14px; color: var(--accent); font: 600 15px/1.4 var(--serif); letter-spacing: 0.08em; }
+h1 { margin: 0; font-size: clamp(34px, 4.2vw, 54px); line-height: 1.12; }
+.lede { margin: 24px 0 0; max-width: 34rem; font-size: clamp(18px, 1.6vw, 20px); color: var(--mist); }
+.get { margin-top: 32px; }
+.store {
+  display: inline-flex; align-items: center; min-height: 52px; margin: 0; padding: 0 24px; border-radius: 999px;
+  font-weight: 700; font-size: 18px; color: var(--on-accent); background: var(--accent); text-decoration: none;
+  user-select: none; -webkit-user-select: none; transition: transform 160ms var(--ease-out);
+}
+.store:active { transform: scale(0.97); }
+.store.soon { color: var(--ink); background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+.note { margin: 12px 0 0; font-size: 15px; color: var(--mist); }
+
+.desk { position: relative; margin: 0; display: grid; justify-items: center; padding-bottom: 8px; }
+.page {
+  position: relative; width: min(300px, 70vw); aspect-ratio: 2 / 3; border-radius: 4px; background: var(--washi);
+  box-shadow: 0 0 0 1px rgb(30 33 38 / 0.08), 0 28px 56px -28px rgb(30 33 38 / 0.55); rotate: 2deg;
+  color: #1E1814; font-family: var(--serif);
+}
+.col { position: absolute; top: 9%; writing-mode: vertical-rl; text-orientation: upright; line-height: 1; }
+.col.right { right: 12%; font-size: clamp(20px, 2.2vw, 26px); font-weight: 600; }
+.col.mid { left: 50%; translate: -50% 0; top: 16%; font-size: clamp(40px, 4.6vw, 56px); font-weight: 800; letter-spacing: 0.06em; }
+.col.left { left: 12%; top: 44%; font-size: clamp(14px, 1.4vw, 17px); font-weight: 600; letter-spacing: 0.1em; }
+.seal { position: absolute; left: 50%; top: 50%; width: 46%; translate: -50% -50%; mix-blend-mode: multiply; }
+.seal .ground { fill: #B23A22; opacity: 0.82; }
+.seal path { fill: none; stroke: var(--washi); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; opacity: 0.9; }
+.seal .rim { fill: none; stroke: var(--washi); stroke-width: 3; opacity: 0.9; }
+.mascot { position: absolute; right: -4%; bottom: -6%; width: clamp(140px, 15vw, 190px); height: auto; }
+.desk figcaption { justify-self: start; margin-top: 28px; font-size: 13px; color: var(--mist); }
+
+/* Once per visit: the text rises, then the seal comes down onto the page and Shachimaru leaps beside it. */
+@media (prefers-reduced-motion: no-preference) {
+  .pitch > * { animation: rise 640ms var(--ease-out) both; }
+  h1 { --rise: 18px; }
+  .lede { --rise: 10px; animation-delay: 100ms; }
+  .get { --rise: 6px; animation-delay: 180ms; }
+  .page { animation: rise 700ms var(--ease-out) 150ms both; --rise: 12px; }
+  .seal { animation: press 520ms cubic-bezier(0.3, 0, 0.2, 1) 900ms both; }
+  .mascot { animation: leap 900ms var(--ease-out) 1350ms both; transform-origin: 50% 100%; }
+  .waiting .desk *, .waiting .desk { animation-play-state: paused; }  /* until the page is on screen (index.html's script) */
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(var(--rise)); } }
+@keyframes leap {
+  0% { opacity: 0; transform: translateY(10px); }
+  45% { opacity: 1; transform: translateY(-16px) rotate(-8deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes press {
+  0% { opacity: 0; scale: 1.5; }
+  60% { opacity: 1; scale: 0.96; }
+  100% { opacity: 1; scale: 1; }
+}
+
+/* Sections */
+
+main > section:not(.hero) { margin-top: clamp(88px, 12vw, 152px); }
+h2 { margin: 0 0 32px; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.15; }
+h3 { margin: 0; font-size: 21px; line-height: 1.3; }
+
+.screens { --gap: clamp(16px, 2.6vw, 36px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin: 0; padding: 0; list-style: none; }
+.screens img {
+  display: block; width: 100%; height: auto; margin-bottom: 24px; border-radius: 12.5% / 5.75%;
+  box-shadow: 0 0 0 1px var(--line), 0 28px 56px -30px rgb(30 33 38 / 0.5);
+}
+.screens p { margin: 6px 0 0; color: var(--mist); font-size: 16px; }
+
+.offers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.offer { padding-right: clamp(24px, 4vw, 56px); }
+.offer.pro { padding: 0 0 0 clamp(24px, 4vw, 56px); border-left: 1px solid var(--line); }
+.offer h3 { font-size: clamp(24px, 2.4vw, 28px); }
+.offer > p { margin: 10px 0 0; color: var(--mist); }
+.amount { color: var(--ink); font-weight: 700; }
+.offer ul { margin: 24px 0 0; padding-left: 1.2em; }
+.offer li { margin: 10px 0; }
+.offer li::marker { color: var(--accent); }
+.offer.pro li::marker { color: var(--ai); }
+.offer b { font-weight: 650; }
+
+.notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 6vw, 80px); }
+.notes h2 { margin-bottom: 12px; font-size: 24px; }
+.notes p { margin: 0; color: var(--mist); }
+
+/* Support, the policies and the data page */
+
+.prose { padding-top: clamp(32px, 6vw, 64px); }
+.prose > * { max-width: 40rem; }  /* the reading column, on the header's left edge */
+.prose h1 { margin: 0 0 8px; font-size: clamp(32px, 5vw, 46px); line-height: 1.1; }
+.prose h2 { margin: 2.2em 0 0.5em; font-size: 24px; }
+.prose li { margin: 0.5em 0; }
+.prose strong { font-weight: 650; }
+
+/* Phones */
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: none; }
+  .top nav { flex-wrap: nowrap; }
+  .top nav a { padding: 0 8px; }
+  .top nav { margin-right: -8px; }
+  .brand { font-size: 18px; gap: 8px; }
+  .desk { margin-top: 16px; }
+  .mascot { right: 0; width: 130px; }
+  .screens {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; overflow-x: auto;
+    scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+    margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
+  }
+  .screens::-webkit-scrollbar { display: none; }
+  .screens li { scroll-snap-align: start; }
+  .offers, .notes { grid-template-columns: none; }
+  .offer { padding: 0; }
+  .offer.pro { margin-top: 48px; padding: 40px 0 0; border-left: 0; border-top: 1px solid var(--line); }
+}
